@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadr</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div class="row">
+    <button class="ib" id="bHome" title="Accueil — mes projets"><i data-ic="home" data-s="18"></i></button>
+    <div class="brand"><span data-logo></span><b>Kadr</b></div>
+    <span class="vsep"></span>
+    <input id="pname" value="Mon montage" spellcheck="false" title="Renommer le projet">
+    <span id="saveState" class="save"></span>
+  </div>
+  <div class="row">
+    <button class="ib" id="bUndo" title="Annuler (Ctrl+Z)"><i data-ic="undo" data-s="18"></i></button>
+    <button class="ib" id="bRedo" title="Rétablir (Ctrl+Y)"><i data-ic="redo" data-s="18"></i></button>
+    <span class="vsep"></span>
+    <button class="btn" id="bMore"><i data-ic="folder"></i>Fichier</button>
+    <button class="btn" id="bSnap" title="Enregistrer l'image affichée"><i data-ic="camera"></i>Capture</button>
+    <button class="btn pri" id="bExport"><i data-ic="download"></i>Exporter</button>
+  </div>
+</header>
+
+<div id="main">
+  <nav id="rail">
+    <button class="tab act" data-tab="media"><i data-ic="film" data-s="20"></i><span>Médias</span></button>
+    <button class="tab" data-tab="text"><i data-ic="type" data-s="20"></i><span>Texte</span></button>
+    <button class="tab" data-tab="shapes"><i data-ic="shapes" data-s="20"></i><span>Éléments</span></button>
+    <button class="tab" data-tab="fx"><i data-ic="sparkles" data-s="20"></i><span>Effets</span></button>
+    <button class="tab" data-tab="trans"><i data-ic="transition" data-s="20"></i><span>Transitions</span></button>
+    <button class="tab" data-tab="filters"><i data-ic="filter" data-s="20"></i><span>Filtres</span></button>
+    <div class="sp"></div>
+    <button class="tab" data-tab="project"><i data-ic="settings" data-s="20"></i><span>Projet</span></button>
+  </nav>
+
+  <section id="panel">
+    <div class="pane act" id="p-media">
+      <div class="phead"><h3>Médias</h3><button class="btn sm pri" id="bImport"><i data-ic="plus" data-s="14"></i>Importer</button></div>
+      <div class="drop" id="drop"><i data-ic="download" data-s="22"></i><b>Glisse tes fichiers ici</b><span>Vidéos, photos et musiques — tous formats</span></div>
+      <div class="mgrid" id="mgrid"></div>
+      <h4>Fonds</h4>
+      <div class="bgs" id="bgs"></div>
+    </div>
+
+    <div class="pane" id="p-text">
+      <div class="phead"><h3>Texte</h3><button class="btn sm pri" id="bAddText"><i data-ic="plus" data-s="14"></i>Texte</button></div>
+      <label class="search"><i data-ic="search" data-s="15"></i><input id="tSearch" placeholder="Rechercher un style…"></label>
+      <div class="chips" id="tCats"></div>
+      <div class="tgrid" id="tgrid"></div>
+      <details class="block" id="subsBlock"><summary><i data-ic="type" data-s="15"></i>Sous-titres en lot</summary>
+        <textarea id="subs" rows="5" placeholder="Une ligne = un sous-titre&#10;Salut tout le monde !&#10;Aujourd'hui je vous montre…"></textarea>
+        <div class="row2">
+          <div class="f"><label>Durée par ligne (s)</label><input type="number" id="subDur" value="2" min="0.3" step="0.1"></div>
+          <div class="f"><label>Style</label><select id="subStyle"></select></div>
+        </div>
+        <button class="btn wide" id="bSubs">Générer les sous-titres</button>
+      </details>
+    </div>
+
+    <div class="pane" id="p-shapes">
+      <div class="phead"><h3>Éléments</h3></div>
+      <h4>Stickers</h4>
+      <div class="stgrid" id="stgrid"></div>
+      <h4>Censure</h4>
+      <p class="hint">Floute ou pixelise une zone. Combine avec l’onglet « Suivi » pour qu’elle suive un visage ou une plaque.</p>
+      <div class="sgrid" id="cgrid"></div>
+      <h4>Formes</h4>
+      <div class="sgrid" id="sgrid"></div>
+    </div>
+
+    <div class="pane" id="p-fx">
+      <div class="phead"><h3>Effets</h3></div>
+      <label class="search"><i data-ic="search" data-s="15"></i><input id="fxSearch" placeholder="Rechercher un effet…"></label>
+      <div class="chips" id="fxCats"></div>
+      <div class="fxgrid" id="fxgrid"></div>
+    </div>
+
+    <div class="pane" id="p-trans">
+      <div class="phead"><h3>Transitions</h3></div>
+      <p class="hint">Place la tête de lecture sur une coupe entre deux clips, puis clique : la transition s'ajoute à cheval sur la coupe.</p>
+      <div class="fxgrid" id="trgrid"></div>
+    </div>
+
+    <div class="pane" id="p-filters">
+      <div class="phead"><h3>Filtres</h3></div>
+      <p class="hint">Sélectionne une vidéo ou une image, puis choisis un filtre. Affine ensuite dans « Réglages ».</p>
+      <div class="fgrid" id="fgrid"></div>
+    </div>
+
+    <div class="pane" id="p-project">
+      <div class="phead"><h3>Projet</h3></div>
+      <h4>Format</h4>
+      <div class="fmts" id="fmts"></div>
+      <h4>Couleur de fond</h4>
+      <div class="fc"><span class="hint">Derrière les médias</span><input type="color" id="pbg" value="#000000"></div>
+      <h4>Résolution du projet</h4>
+      <p class="hint">L’aperçu est rendu dans la même résolution que l’export : ce que tu vois est ce que tu obtiens.</p>
+      <select id="pq"><option value="720">720p HD</option><option value="1080">1080p Full HD</option><option value="1440" selected>1440p 2K</option><option value="2160">2160p 4K</option></select>
+      <label class="chk"><span>Aperçu allégé (moitié de la résolution, pour les PC modestes)</span><input type="checkbox" id="pLite"></label>
+      <h4>Cache</h4>
+      <p class="hint">Kadr prépare une copie optimisée de tes vidéos pour un montage fluide. Tu peux libérer cette place : elles seront recréées au besoin.</p>
+      <button class="btn wide" id="bClearCache"><i data-ic="trash" data-s="14"></i>Vider le cache des médias</button>
+      <h4>Raccourcis clavier</h4>
+      <div class="kbd">
+        <b>Espace</b><span>Lecture / pause</span><b>S</b><span>Diviser à la tête de lecture</span><b>Suppr</b><span>Supprimer</span>
+        <b>Ctrl D</b><span>Dupliquer</span><b>Ctrl C / V</b><span>Copier / coller les réglages</span><b>Ctrl Z / Y</b><span>Annuler / rétablir</span>
+        <b>← →</b><span>Image par image (Maj : 1 s)</span><b>T</b><span>Ajouter un texte</span><b>Ctrl S</b><span>Enregistrer</span>
+        <b>Ctrl E</b><span>Exporter</span><b>Ctrl I</b><span>Importer</span><b>Ctrl molette</b><span>Zoom de la timeline</span><b>Ctrl Maj molette</b><span>Hauteur des pistes (ou Ctrl + / −)</span>
+        <b>M</b><span>Ajouter un marqueur</span><b>J K L</b><span>Reculer · pause · lecture</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stage">
+    <div id="view"><div id="cvwrap"><canvas id="cv"></canvas><canvas id="ov"></canvas></div><div id="pickHint"><i data-ic="target" data-s="16"></i>Clique sur l’objet à suivre · Échap pour annuler</div></div>
+    <div id="transport">
+      <div class="row">
+        <button class="ib tg" id="tGrid" title="Grille des tiers"><i data-ic="grid"></i></button>
+        <button class="ib tg" id="tSafe" title="Zones sûres (interface TikTok / Reels)"><i data-ic="safe"></i></button>
+      </div>
+      <div class="row ctr">
+        <button class="ib" id="tStart" title="Début"><i data-ic="skipBack"></i></button>
+        <button class="ib" id="tPrev" title="Image précédente"><i data-ic="stepBack"></i></button>
+        <button id="playbtn" title="Lecture (Espace)"><i data-ic="play" data-s="18"></i></button>
+        <button class="ib" id="tNext" title="Image suivante"><i data-ic="stepFwd"></i></button>
+        <button class="ib" id="tEnd" title="Fin"><i data-ic="skipFwd"></i></button>
+        <div id="tdisp"><b>00:00.00</b><span>/ 00:00.00</span></div>
+      </div>
+      <div class="row end">
+        <span class="pill fps" id="fpsLbl"></span>
+        <span class="pill" id="fmtLbl">16:9</span>
+        <button class="ib" id="tFull" title="Plein écran"><i data-ic="maximize"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="insp"></aside>
+</div>
+
+<div id="resizer"></div>
+
+<section id="tl">
+  <div id="tlbar">
+    <button class="tb" id="bSplit" title="Diviser (S)"><i data-ic="split"></i><span>Diviser</span></button>
+    <button class="tb" id="bDup" title="Dupliquer (Ctrl+D)"><i data-ic="copy"></i></button>
+    <button class="tb" id="bDel" title="Supprimer (Suppr)"><i data-ic="trash"></i></button>
+    <button class="tb" id="bFreeze" title="Arrêt sur image (vidéo sélectionnée)"><i data-ic="freeze"></i></button>
+    <span class="vsep"></span>
+    <button class="tb on" id="bMag" title="Aimantation"><i data-ic="magnet"></i></button>
+    <input type="range" id="snapStr" min="2" max="40" value="14" title="Force de l’aimant">
+    <button class="tb" id="bAddV" title="Ajouter une piste vidéo"><i data-ic="plus" data-s="14"></i><span>Piste vidéo</span></button>
+    <button class="tb" id="bAddA" title="Ajouter une piste audio"><i data-ic="plus" data-s="14"></i><span>Piste audio</span></button>
+    <div class="sp"></div>
+    <span class="tbl" title="Hauteur des pistes (Ctrl + Maj + molette)"><i data-ic="layers" data-s="14"></i></span>
+    <input type="range" id="trkH" min="34" max="200" value="64" title="Hauteur des pistes">
+    <span class="vsep"></span>
+    <button class="tb" id="zOut" title="Dézoomer"><i data-ic="zoomOut"></i></button>
+    <input type="range" id="zoom" min="8" max="400" value="80">
+    <button class="tb" id="zIn" title="Zoomer"><i data-ic="zoomIn"></i></button>
+    <button class="tb" id="bFit" title="Voir tout le montage"><i data-ic="fit"></i></button>
+  </div>
+  <div id="tlscroll">
+    <div id="tlEmpty"><i data-ic="film" data-s="22"></i><span>Glisse tes médias ici, ou clique sur un média à gauche pour l’ajouter</span></div>
+    <div id="tlinner">
+      <div class="ruler" id="ruler"><div class="corner"></div><div id="rticks"></div></div>
+      <div id="rows"></div>
+      <div id="playhead"></div>
+      <div id="snapline"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="modal" id="mExport"><div class="mbox xl">
+  <div class="mhead"><h2>Exporter</h2><button class="ib" id="exX"><i data-ic="x"></i></button></div>
+  <div id="exForm" class="exgrid">
+    <div class="exdest"><h5>Destination</h5><div id="exPlat"></div></div>
+    <div class="exopts">
+      <div class="exprev"><div class="exframe"><canvas id="exCv" width="160" height="160"></canvas></div><div class="exinfo"><b id="exTitle"></b><span id="exSum"></span><span class="hint" id="exGuide"></span></div></div>
+      <div class="f"><label>Format du fichier</label><div class="seg" id="exFmts"><button data-v="h264" class="on">MP4</button><button data-v="h265">MP4 HEVC</button><button data-v="vp9">WebM</button><button data-v="gif">GIF</button><button data-v="mp3">MP3</button></div></div>
+      <div class="row2" id="exVideoOpts">
+        <div class="f"><label>Résolution</label><select id="exRes"></select></div>
+        <div class="f"><label>Images / seconde</label><select id="exFps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></div>
+      </div>
+      <div class="f" id="exFgRow"><label>Génération d’images (style DLSS 4)<span class="hint">— images créées par l’IA entre chaque image rendue : plus fluide</span></label><div class="seg" id="exFg"><button data-v="1" class="on">Désactivée</button><button data-v="2">×2</button><button data-v="3">×3</button><button data-v="4">×4</button></div></div>
+      <div class="f" id="exFitRow"><label>Adapter au format<span class="hint" id="exFitNote"></span></label><div class="seg" id="exFit"><button data-v="blur" class="on">Fond flou</button><button data-v="black">Bandes noires</button><button data-v="cover">Recadrer</button></div></div>
+      <div class="row2">
+        <div class="f"><label>Qualité</label><select id="exBr"><option value="low">Légère</option><option value="high" selected>Haute</option><option value="max">Maximale</option></select></div>
+        <div class="f"><label>Taille max. (Mo)</label><input type="number" id="exSize" min="0" step="1" placeholder="Automatique"></div>
+      </div>
+      <div class="f"><label>Partie à exporter</label><div class="seg" id="exRange"><button data-v="all" class="on">Tout le montage</button><button data-v="sel">Clip sélectionné</button></div></div>
+      <label class="chk"><span>Normaliser le volume (recommandé pour les réseaux)</span><input type="checkbox" id="exLoud"></label>
+      <div class="mfoot"><button class="btn" id="exCancel0">Annuler</button><button class="btn pri" id="exGo"><i data-ic="download"></i>Exporter</button></div>
+    </div>
+  </div>
+  <div id="exProg" style="display:none">
+    <div id="exLbl" class="exlbl">Préparation…</div>
+    <div class="bar"><div id="exBar"></div></div>
+    <div class="hint" id="exEta"></div>
+    <div class="mfoot"><button class="btn" id="exStop">Arrêter</button></div>
+  </div>
+  <div id="exDone" style="display:none">
+    <div class="done"><span class="okc"><i data-ic="check" data-s="22"></i></span><div><b>Ta vidéo est prête</b><p class="hint" id="exInfo"></p><p class="hint" id="exPubHint"></p></div></div>
+    <div class="mfoot"><button class="btn" id="exClose">Fermer</button><button class="btn" id="exReveal"><i data-ic="folder"></i>Ouvrir le dossier</button><button class="btn pri" id="exPublish"><i data-ic="upload"></i><span id="exPubLbl">Publier</span></button></div>
+  </div>
+</div></div>
+
+<div id="busy"><div class="bbox"><b id="busyLbl">Analyse…</b><div class="bar"><div id="busyBar"></div></div><div class="row" style="justify-content:space-between"><span class="hint" id="busyEta"></span><button class="btn sm" id="busyStop">Annuler</button></div></div></div>
+
+<div id="home">
+  <div class="hglow g1"></div><div class="hglow g2"></div>
+  <div class="hwrap">
+    <header class="htop">
+      <div class="hbrand"><span data-logo class="hlogo"></span><div><h1>Kadr <em id="hVer" class="hver"></em></h1><span>Studio de montage</span></div></div>
+      <div class="row"><span class="hgpu" id="hgpu"></span><button class="btn" id="hOpen"><i data-ic="folder"></i>Ouvrir un fichier .kadr</button></div>
+    </header>
+
+    <section class="hhero">
+      <div class="hcta">
+        <h2 id="hGreet">Bonjour</h2>
+        <p>Dépose une vidéo et commence à monter : Kadr choisit tout seul le bon format.</p>
+        <div class="hdrop" id="hDrop">
+          <div class="hdi"><i data-ic="download" data-s="26"></i></div>
+          <b>Glisse tes vidéos, photos ou musiques ici</b>
+          <span>MP4, MOV, MKV, HEVC d’iPhone, MP3, PNG… tout fonctionne</span>
+          <button class="btn pri" id="hImport"><i data-ic="plus" data-s="15"></i>Choisir des fichiers</button>
+        </div>
+      </div>
+      <div class="hformats">
+        <h3>Ou pars d’un format vierge</h3>
+        <div class="hnew" id="hnew"></div>
+      </div>
+    </section>
+
+    <section class="hrecent">
+      <div class="hrow"><h3>Projets récents</h3><span class="hcount" id="hCount"></span><div class="sp"></div>
+        <label class="search hs"><i data-ic="search" data-s="14"></i><input id="hSearch" placeholder="Rechercher un projet…"></label></div>
+      <div class="hgrid" id="hgrid"></div>
+    </section>
+
+    <section class="htips">
+      <div class="htip"><span class="hti" style="--c:#2ee6c5"><i data-ic="target" data-s="18"></i></span><div><b>Suivi d’objet</b><span>Un sticker ou un floutage qui suit un visage tout seul.</span></div></div>
+      <div class="htip"><span class="hti" style="--c:#8b7cf6"><i data-ic="sparkles" data-s="18"></i></span><div><b>Plus de 100 effets</b><span>Survole une vignette pour voir l’effet en grand.</span></div></div>
+      <div class="htip"><span class="hti" style="--c:#f5a524"><i data-ic="upload" data-s="18"></i></span><div><b>Export par plateforme</b><span>TikTok, YouTube, Reels… le format s’adapte.</span></div></div>
+      <div class="htip"><span class="hti" style="--c:#f0506e"><i data-ic="audio" data-s="18"></i></span><div><b>Montage dans le rythme</b><span>Marque les temps forts de ta musique en un clic.</span></div></div>
+    </section>
+    <div id="hfoot"></div>
+  </div>
+</div>
+
+<div id="pv"><canvas id="pvc" width="320" height="180"></canvas><div class="pvinfo"><b id="pvt"></b><span id="pvd"></span></div></div>
+<div id="ctx" class="menu"></div>
+<div id="dragGhost"></div>
+<div id="toast"></div>
+<div id="hidden"></div>
+
+<script src="stickers/list.js"></script>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="fg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
